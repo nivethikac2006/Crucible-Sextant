@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Crucible Sextant — Foundry Arcade</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="game-shell">
+    <header class="top-bar">
+      <div class="brand">
+        <span class="badge">G0583</span>
+        <h1>Crucible Sextant</h1>
+      </div>
+      <div class="hud-pills">
+        <div class="pill">Level <span id="hud-level">1 / 6</span></div>
+        <div class="pill">Mirrors <span id="hud-mirrors">0 / 1</span></div>
+        <div class="pill">Water <span id="hud-water">10.0s</span></div>
+        <div class="pill">Score <span id="hud-score">0</span></div>
+      </div>
+      <div class="controls-bar">
+        <button id="btn-restart" class="btn-small" title="Restart Level (R)">Restart (R)</button>
+        <button id="btn-help" class="btn-small">Help</button>
+      </div>
+    </header>
+
+    <main class="canvas-wrap">
+      <canvas id="game-canvas" width="960" height="580"></canvas>
+
+      <!-- Start / Title Overlay -->
+      <div id="overlay-start" class="overlay active">
+        <div class="card">
+          <h2>Crucible Sextant</h2>
+          <p class="subtitle">Foundry Smelting Hall Arcade</p>
+          <p class="desc">
+            Align the horizon mirrors to chart a safe sea lane between moving shoals.
+            Watch out for cooling slag crusts and rising water every 10 seconds!
+          </p>
+          <div class="how-grid">
+            <div><strong>Move:</strong> WASD or Arrow Keys</div>
+            <div><strong>Aim &amp; Align:</strong> Mouse or Space / E</div>
+            <div><strong>Levers:</strong> Stand on lower levers before water rises</div>
+            <div><strong>Restart:</strong> Press R anytime</div>
+          </div>
+          <button id="btn-start" class="btn-primary">Start Level 1</button>
+        </div>
+      </div>
+
+      <!-- Level Complete Overlay -->
+      <div id="overlay-win" class="overlay">
+        <div class="card">
+          <h2 id="win-title">Sea Lane Charted!</h2>
+          <p id="win-desc" class="desc">Great job! The molten-slag sextant is aligned.</p>
+          <button id="btn-next" class="btn-primary">Next Level</button>
+        </div>
+      </div>
+
+      <!-- Game Over Overlay -->
+      <div id="overlay-lose" class="overlay">
+        <div class="card">
+          <h2 class="danger">Hull Damaged!</h2>
+          <p id="lose-reason" class="desc">You hit a cooling slag crust.</p>
+          <button id="btn-retry" class="btn-primary">Try Again (R)</button>
+        </div>
+      </div>
+
+      <!-- Victory Overlay (All 6 Levels) -->
+      <div id="overlay-victory" class="overlay">
+        <div class="card">
+          <h2 class="gold">Master of the Foundry!</h2>
+          <p class="desc">You charted all 6 sea lanes through the smelting halls!</p>
+          <p class="final-score">Final Score: <span id="final-score">0</span></p>
+          <button id="btn-play-again" class="btn-primary">Play Again</button>
+        </div>
+      </div>
+    </main>
+
+    <footer class="bottom-bar">
+      <span id="level-hint">Level 1: Practice aligning the mirror and steering between slow shoals.</span>
+    </footer>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
