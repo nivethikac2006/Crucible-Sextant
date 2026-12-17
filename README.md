@@ -31,3 +31,5 @@ Align all horizon mirrors across the molten-slag sextant mechanisms, pull lower 
 <!-- build-step-22 -->
 
 <!-- build-step-23 -->
+
+<!-- build-step-24 -->
